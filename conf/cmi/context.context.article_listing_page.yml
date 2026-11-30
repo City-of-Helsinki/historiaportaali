@@ -12,7 +12,7 @@ description: ''
 requireAllConditions: true
 disabled: false
 conditions:
-  node_type:
+  'entity_bundle:node':
     id: 'entity_bundle:node'
     negate: false
     uuid: f297c469-5b22-40e0-8b4f-dea3d6d04403

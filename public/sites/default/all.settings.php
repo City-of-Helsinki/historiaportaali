@@ -32,3 +32,10 @@ $config['openid_connect.client.tunnistamo']['settings']['ad_roles'] = [
     'roles' => ['super_administrator'],
   ],
 ];
+
+$additionalEnvVars = [
+  'DRUPAL_PUBSUB_VAULT',
+];
+foreach ($additionalEnvVars as $var) {
+  $preflight_checks['environmentVariables'][] = $var;
+}

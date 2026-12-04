@@ -18,13 +18,6 @@ targetEntityType: media
 bundle: helfi_chart
 mode: media_library
 content:
-  field_helfi_chart_url:
-    type: helfi_chart_media_library
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 1
-    region: content
   field_helfi_chart_infogram_id:
     type: string
     label: hidden
@@ -40,6 +33,13 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 3
+    region: content
+  field_helfi_chart_url:
+    type: helfi_chart_media_library
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
     region: content
 hidden:
   created: true

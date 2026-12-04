@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
-    - search_api.server.elasticsearch
+    - search_api.server.default
   module:
     - helfi_react_search
     - helhist_kore_search
@@ -225,11 +225,12 @@ processor_settings:
         bundle_boosts:
           article: 0.0
 tracker_settings:
-  default:
+  parallel:
     indexing_order: fifo
+    claim_timeout: 60
 options:
   cron_limit: 50
   delete_on_fail: true
   index_directly: true
   track_changes_in_references: true
-server: elasticsearch
+server: default

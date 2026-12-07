@@ -6,15 +6,16 @@
   "license": "MIT",
   "repository": "github:City-of-Helsinki/drupal-hel-platform",
   "@comment scripts": [
-    "Every build, lint and format script below runs inside a disposable Node container via the sandbox command."
+    "Every build, lint and format script below runs inside a disposable Node container via the sandbox command.",
+    "preinstall removes the theme builder copy, so npm i copies the current builder from hdbt.",
+    "After updating hdbt by hand, run npm install ../../contrib/hdbt/theme-builder and commit package-lock.json. The Update config action does this for hdbt releases."
   ],
   "scripts": {
-    "preinstall": "rm -rf node_modules/@hdbt/theme-builder && npm install ../../contrib/hdbt/theme-builder --loglevel=silent",
+    "preinstall": "rm -rf node_modules/@hdbt/theme-builder && npm --prefix ../../contrib/hdbt ci --ignore-scripts --no-audit --no-fund",
     "dev": "sandbox sh -c 'npm run validate-ts && node theme-builder.mjs --watch --dev'",
     "dev-with-remote-data": "HDBT_ELASTIC_DEV_URL=https://helhist-elastic-proxy.test.hel.ninja npm run dev",
     "build": "sandbox sh -c 'npm run validate-ts && npm run lint --loglevel=silent && node theme-builder.mjs && npm run build:finalize'",
     "build:finalize": "mkdir -p dist/icons && cp src/icons/*.svg dist/icons/ && if [ -f dist/css/tiny-slider/tiny-slider.css ]; then sed -i.bak '/sourceMappingURL/d' dist/css/tiny-slider/tiny-slider.css && rm -f dist/css/tiny-slider/tiny-slider.css.bak; fi",
-    "postinstall": "npm --prefix ../../contrib/hdbt install --no-audit --progress=false --loglevel=silent",
     "lint:scss": "sandbox stylelint \"src/scss/**/*.scss\" --config node_modules/@hdbt/theme-builder/.stylelintrc.yaml --formatter string --fix",
     "lint:js": "sandbox biome check --write --assist-enabled=true src/js/",
     "format:js": "sandbox biome format --write --no-errors-on-unmatched src/js/",

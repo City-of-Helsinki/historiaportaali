@@ -19,7 +19,7 @@ display:
           label: Modereringsstatus
           separator: ', '
         changed:
-          label: 'Uppdaterad av användare'
+          label: Uppdaterad
           separator: ', '
         operations:
           label: Funktioner

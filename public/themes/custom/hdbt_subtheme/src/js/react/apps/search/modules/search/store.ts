@@ -3,7 +3,7 @@ import type { Facet, SearchFilters } from '../../common/types/Content';
 import type URLParams from './types/URLParams';
 
 // Parse URL parameters into an object that handles arrays
-const getParams = (searchParams: URLSearchParams) => {
+export const getParams = (searchParams: URLSearchParams) => {
   const params: Record<string, string | string[]> = {};
   const entries = searchParams.entries();
   let result = entries.next();
@@ -82,6 +82,14 @@ const urlOnlyUpdateAtom = atom(null, (_get, set, values: URLParams) => {
   const normalized = normalizeUrlValues(values);
   set(urlAtom, normalized);
   pushUrlToHistory(normalized);
+});
+
+export const historySyncCountAtom = atom(0);
+
+export const syncFromUrlAtom = atom(null, (_get, set, searchParams: URLSearchParams) => {
+  set(urlAtom, getParams(searchParams));
+  set(stagedFiltersAtom, getParams(searchParams));
+  set(historySyncCountAtom, (count) => count + 1);
 });
 
 // Read-only atom for getting current page (0-based)

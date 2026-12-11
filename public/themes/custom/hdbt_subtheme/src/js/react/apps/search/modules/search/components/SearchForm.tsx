@@ -20,6 +20,7 @@ import {
   endYearAtom,
   facetsAtom,
   formatsAtom,
+  historySyncCountAtom,
   isLoadingFacetsAtom,
   keywordsAtom,
   neighbourhoodsAtom,
@@ -66,6 +67,12 @@ export const SearchForm: React.FC = () => {
   const [searchResetKey, setSearchResetKey] = useState(0);
   const keywordValue = Array.isArray(keywords) ? keywords.join(' ') : keywords;
   const hasKeywordInteractionRef = useRef(false);
+  const historySyncCount = useAtomValue(historySyncCountAtom);
+  const lastHistorySyncRef = useRef(historySyncCount);
+  if (lastHistorySyncRef.current !== historySyncCount) {
+    lastHistorySyncRef.current = historySyncCount;
+    hasKeywordInteractionRef.current = false;
+  }
 
   const handleKeywordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = e.target.value;
@@ -195,7 +202,7 @@ export const SearchForm: React.FC = () => {
       <form onSubmit={handleSubmit}>
         <div className='react-search-keyword'>
           <Search
-            key={searchResetKey}
+            key={`${searchResetKey}-${historySyncCount}`}
             {...searchProps}
             value={keywordValue}
             onChange={handleKeywordChange}

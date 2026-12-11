@@ -257,6 +257,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: '1820'
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''
@@ -301,6 +303,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: '1900'
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''

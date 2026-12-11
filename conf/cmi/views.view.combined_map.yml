@@ -27,7 +27,7 @@ display:
     display_plugin: default
     position: 0
     display_options:
-      title: Kartta
+      title: Map
       fields:
         field_geolocation:
           id: field_geolocation
@@ -100,13 +100,13 @@ display:
       exposed_form:
         type: basic
         options:
-          submit_button: Hae
+          submit_button: Filter
           reset_button: true
-          reset_button_label: Tyhjennä
-          exposed_sorts_label: Lajittele
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
           expose_sort_order: true
-          sort_asc_label: Nouseva
-          sort_desc_label: Laskeva
+          sort_asc_label: Asc
+          sort_desc_label: Desc
       access:
         type: perm
         options:
@@ -242,7 +242,7 @@ display:
           exposed: true
           expose:
             operator_id: field_start_year_value_op
-            label: Vuodesta
+            label: 'From year'
             description: ''
             use_operator: false
             operator: field_start_year_value_op
@@ -256,7 +256,7 @@ display:
               authenticated: authenticated
             min_placeholder: ''
             max_placeholder: ''
-            placeholder: 'esim. 1820'
+            placeholder: 'e.g. 1820'
             min_label: Min
             max_label: Max
           is_grouped: false
@@ -288,7 +288,7 @@ display:
           exposed: true
           expose:
             operator_id: field_end_year_value_op
-            label: Vuoteen
+            label: 'Until year'
             description: ''
             use_operator: false
             operator: field_end_year_value_op
@@ -302,7 +302,7 @@ display:
               authenticated: authenticated
             min_placeholder: ''
             max_placeholder: ''
-            placeholder: 'esim. 1917'
+            placeholder: 'e.g. 1917'
             min_label: Min
             max_label: Max
           is_grouped: false
@@ -331,7 +331,7 @@ display:
           exposed: true
           expose:
             operator_id: field_keywords_target_id_op
-            label: 'Suodata asiasanalla'
+            label: 'Filter by keyword'
             description: ''
             use_operator: false
             operator: field_keywords_target_id_op

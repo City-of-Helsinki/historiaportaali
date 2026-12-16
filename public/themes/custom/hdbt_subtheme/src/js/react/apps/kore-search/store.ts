@@ -2,7 +2,7 @@ import { atom } from 'jotai';
 import type { Facet, SearchFilters } from './types/Content';
 import type URLParams from './types/URLParams';
 
-const getParams = (searchParams: URLSearchParams) => {
+export const getParams = (searchParams: URLSearchParams) => {
   const params: Record<string, string> = {};
   const entries = searchParams.entries();
   let result = entries.next();
@@ -46,6 +46,14 @@ export const urlUpdateAtom = atom(null, (_get, set, values: URLParams) => {
 
   newUrl.search = newParams.toString();
   window.history.pushState({}, '', newUrl);
+});
+
+export const historySyncCountAtom = atom(0);
+
+export const syncFromUrlAtom = atom(null, (_get, set, searchParams: URLSearchParams) => {
+  set(urlAtom, getParams(searchParams));
+  set(stagedFiltersAtom, getParams(searchParams));
+  set(historySyncCountAtom, (count) => count + 1);
 });
 
 export const getPageAtom = atom((get) => {

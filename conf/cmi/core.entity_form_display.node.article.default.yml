@@ -26,6 +26,7 @@ dependencies:
     - field.field.node.article.field_start_year
     - field.field.node.article.field_turning_points
     - node.type.article
+    - workflows.workflow.articles_editorial_workflow
   module:
     - content_moderation
     - field_group

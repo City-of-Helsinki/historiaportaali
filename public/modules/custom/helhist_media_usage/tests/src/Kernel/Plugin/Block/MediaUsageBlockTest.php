@@ -12,6 +12,8 @@ use Drupal\media\Entity\Media;
 use Drupal\media\Entity\MediaType;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
+use Drupal\user\Entity\Role;
+use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -99,10 +101,9 @@ class MediaUsageBlockTest extends KernelTestBase {
 
     // Grant node access so the controller generates Link objects.
     $this->installConfig(['user']);
-    user_role_grant_permissions('anonymous', [
-      'access content',
-      'view media',
-    ]);
+    Role::load(RoleInterface::ANONYMOUS_ID)
+      ->grantPermissions(['access content', 'view media'])
+      ->save();
 
     $this->routeMatch = $this->createMock(RouteMatchInterface::class);
     $this->container->set('current_route_match', $this->routeMatch);

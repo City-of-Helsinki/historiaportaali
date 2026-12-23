@@ -106,6 +106,7 @@ module:
   image_style_quality: 0
   imagecache_external: 0
   imagemagick: 0
+  inline_form_errors: 0
   jquery_ui: 0
   jquery_ui_draggable: 0
   jquery_ui_touch_punch: 0
@@ -176,6 +177,7 @@ module:
   term_merge: 0
   term_reference_change: 0
   text: 0
+  text_with_summary: 0
   tfa: 0
   token: 0
   toolbar: 0

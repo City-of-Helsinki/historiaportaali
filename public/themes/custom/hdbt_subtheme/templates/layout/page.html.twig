@@ -19,6 +19,7 @@
     has_sidebar_second ? 'has-sidebar--second' : 'no-sidebar-second',
     has_section_nav ? 'has-section-nav' : 'no-section-nav',
     is_front ? 'is-front': '',
+    extra_page_class,
   ]
 %}
 
@@ -159,38 +160,40 @@
       {{ page.search_filters }}
     {% endif %}
 
-    <div class="main-content">
+    {% block page_main_content %}
+      <div class="main-content">
 
-      {% if has_sidebar_first %}
-        <div class="layout-sidebar-first">
-          {% block page_sidebar_first %}
-            {{ page.sidebar_first }}
-          {% endblock page_sidebar_first %}
+        {% if has_sidebar_first %}
+          <div class="layout-sidebar-first">
+            {% block page_sidebar_first %}
+              {{ page.sidebar_first }}
+            {% endblock page_sidebar_first %}
+          </div>
+        {% endif %}
+
+        <div class="layout-content">
+
+          {# Construct page_title_block based on active theme. #}
+          {% set page_title_block = active_theme ~ '_page_title' %}
+
+          {% block page_content %}
+            {# We want page_title always to be before other page.content #}
+            {% if not has_hero %}
+              {{ page.content[page_title_block] }}
+            {% endif %}
+            {{ page.content|without(page_title_block) }}
+          {% endblock page_content %}
         </div>
-      {% endif %}
 
-      <div class="layout-content">
-
-        {# Construct page_title_block based on active theme. #}
-        {% set page_title_block = active_theme ~ '_page_title' %}
-
-        {% block page_content %}
-          {# We want page_title always to be before other page.content #}
-          {% if not has_hero %}
-            {{ page.content[page_title_block] }}
-          {% endif %}
-          {{ page.content|without(page_title_block) }}
-        {% endblock page_content %}
+        {% if has_sidebar_second %}
+          <aside class="layout-sidebar-second hide-from-table-of-contents">
+            {% block page_sidebar_second %}
+              {{ page.sidebar_second }}
+            {% endblock page_sidebar_second %}
+          </aside>
+        {% endif %}
       </div>
-
-      {% if has_sidebar_second %}
-        <aside class="layout-sidebar-second hide-from-table-of-contents">
-          {% block page_sidebar_second %}
-            {{ page.sidebar_second }}
-          {% endblock page_sidebar_second %}
-        </aside>
-      {% endif %}
-    </div>
+    {% endblock page_main_content %}
 
     {% if page.after_content %}
       {% block page_after_content %}

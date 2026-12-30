@@ -11,7 +11,6 @@ type ResultsWrapperProps<T = unknown> = {
   currentPageIndex: number; // 0-based index
   data?: estypes.SearchResponse<T>;
   error?: Error | string | null;
-  // Class for the ghost card list, e.g. card--ghost--no-image to hide the image placeholders.
   ghostListClass?: string;
   // SWR isValidating flag. Requires keepPreviousData: true in the SWR options.
   isValidating: boolean;
@@ -21,7 +20,7 @@ type ResultsWrapperProps<T = unknown> = {
   setPageIndex: (pageIndex: number) => void; // 0-based index
   sortElement?: React.JSX.Element;
   itemsPerPage?: number;
-  // Value that changes whenever the user (re)submits a search, e.g. the URL params atom.
+  // Value that changes whenever the user (re)submits a search.
   trigger: unknown;
 };
 

@@ -1,6 +1,5 @@
 import type { estypes } from '@elastic/elasticsearch';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useAtomCallback } from 'jotai/utils';
 import { useCallback, useEffect, useMemo } from 'react';
 import useSWR from 'swr';
 import { ResultsWrapper } from '../../../common/components/ResultsWrapper';
@@ -16,14 +15,7 @@ import {
   SORT_FIELD_MAP,
   YEAR_RANGE_FIELDS,
 } from '../constants';
-import {
-  facetsAtom,
-  getPageAtom,
-  initializedAtom,
-  isLoadingFacetsAtom,
-  searchFiltersAtom,
-  setPageAtom,
-} from '../store';
+import { facetsAtom, getPageAtom, isLoadingFacetsAtom, searchFiltersAtom, setPageAtom, urlAtom } from '../store';
 
 interface ResultsContainerProps {
   url: string;
@@ -240,10 +232,9 @@ export const ResultsContainer = ({
   indexName = INDEX_NAME,
 }: ResultsContainerProps) => {
   const filters = useAtomValue(searchFiltersAtom);
+  const urlParams = useAtomValue(urlAtom);
   const currentPageIndex = useAtomValue(getPageAtom); // 0-based index
   const setPageIndex = useSetAtom(setPageAtom);
-  const readInitialized = useAtomCallback(useCallback((get) => get(initializedAtom), []));
-  const setInitialized = useSetAtom(initializedAtom);
   const setFacets = useSetAtom(facetsAtom);
   const setIsLoadingFacets = useSetAtom(isLoadingFacetsAtom);
 
@@ -275,6 +266,7 @@ export const ResultsContainer = ({
   );
 
   const { data, error, isLoading, isValidating } = useSWR(queryString, fetcher, {
+    keepPreviousData: true,
     revalidateOnFocus: false,
   });
 
@@ -286,12 +278,6 @@ export const ResultsContainer = ({
       setFacets(mappedFacets);
     }
   }, [data, isLoading, setFacets, setIsLoadingFacets]);
-
-  useEffect(() => {
-    if (!readInitialized() && !isLoading && !isValidating) {
-      setInitialized(true);
-    }
-  }, [isLoading, isValidating, readInitialized, setInitialized]);
 
   // Map Elasticsearch result to ContentItem
   const mapElasticsearchResult = (hit: estypes.SearchHit<SearchSource>): ContentItem => {
@@ -321,13 +307,14 @@ export const ResultsContainer = ({
         currentPageIndex,
         data,
         error,
+        isValidating,
+        queryString,
         resultItemCallBack,
         setPageIndex,
         itemsPerPage,
       }}
-      isLoading={isLoading}
-      shouldScroll={readInitialized()}
       sortElement={<SortOptions />}
+      trigger={urlParams}
     />
   );
 };

@@ -14,10 +14,10 @@ export const KoreSearchContainer: React.FC<KoreSearchContainerProps> = ({ elasti
   usePopState(syncFromUrl);
 
   return (
-    <div className='historia-search kore-search'>
+    <>
       <KoreSearchForm />
       <KoreResultsContainer url={elasticsearchUrl} indexName={INDEX_NAME} itemsPerPage={ITEMS_PER_PAGE} />
-    </div>
+    </>
   );
 };
 

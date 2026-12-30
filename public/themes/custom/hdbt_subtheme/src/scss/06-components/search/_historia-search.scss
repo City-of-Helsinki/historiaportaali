@@ -1,12 +1,4 @@
-.historia-search {
-  margin: 0 auto;
-  max-width: 1200px;
-  padding: 0 20px;
-  width: 100%;
-}
-
 .historia-search__form {
-  margin-top: $spacing-triple;
   max-width: $content-width-max;
 
   .react-search-keyword {
@@ -63,6 +55,10 @@
       grid-column: 1 / -1;
       margin: $spacing 0;
     }
+
+    .form-actions .hdbt-search--react__submit-button {
+      margin-block: 0;
+    }
   }
 }
 
@@ -82,48 +78,6 @@
 
 .historia-search__results-title {
   margin: 0;
-}
-
-.historia-search__results-actions {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-half;
-
-  button {
-    column-gap: 4px;
-    font-size: $fontsize-body-s;
-    font-weight: $font-weight-regular;
-    padding: 6px $spacing-quarter;
-
-    .hds-button__icon,
-    .hds-icon {
-      margin-inline: 0;
-    }
-
-    &.active {
-      font-weight: $font-weight-bold;
-    }
-
-    @include breakpoint($breakpoint-s) {
-      column-gap: revert;
-      font-size: $fontsize-body-m;
-      padding: $spacing-half $spacing;
-
-      .hds-button__icon,
-      .hds-icon {
-        margin-inline: revert;
-      }
-    }
-  }
-}
-
-.historia-search__results-actions-label {
-  flex-basis: 100%;
-
-  @include breakpoint($breakpoint-s) {
-    flex-basis: auto;
-  }
 }
 
 .historia-search__pagination {

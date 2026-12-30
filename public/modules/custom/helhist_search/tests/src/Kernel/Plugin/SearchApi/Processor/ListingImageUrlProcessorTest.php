@@ -164,4 +164,28 @@ class ListingImageUrlProcessorTest extends ProcessorTestBase {
     $this->assertStringContainsString('1_5_600w_400h', $values[0]);
   }
 
+  /**
+   * Tests that media without a source field value is skipped.
+   */
+  public function testAddFieldValuesWithoutSourceValue(): void {
+    $media = Media::create([
+      'bundle' => 'image',
+      'name' => 'Media without a file',
+    ]);
+    $media->save();
+
+    $items = $this->generateItems([
+      [
+        'datasource' => 'entity:media',
+        'item' => $media->getTypedData(),
+        'item_id' => $media->id() . ':en',
+      ],
+    ]);
+
+    $this->processor->addFieldValues(array_first($items));
+
+    $field = array_first($items)->getField('listing_image_url');
+    $this->assertEmpty($field->getValues());
+  }
+
 }

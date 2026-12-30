@@ -255,10 +255,8 @@ export const KoreSearchForm: React.FC = () => {
           </div>
 
           <div className='form-actions'>
-            <Button type='submit' disabled={loading} theme={ButtonPresetTheme.Black}>
-              {loading
-                ? Drupal.t('Searching...', {}, { context: 'Kore search' })
-                : Drupal.t('Search', {}, { context: 'Kore search' })}
+            <Button className='hdbt-search--react__submit-button' type='submit'>
+              {Drupal.t('Search', {}, { context: 'Kore search' })}
             </Button>
             {hasActiveFilters && (
               <Button

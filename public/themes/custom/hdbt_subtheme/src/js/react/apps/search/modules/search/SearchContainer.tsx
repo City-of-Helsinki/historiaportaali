@@ -15,9 +15,9 @@ export const SearchContainer: React.FC<SearchContainerProps> = ({ elasticsearchU
   usePopState(syncFromUrl);
 
   return (
-    <div className='historia-search'>
+    <>
       <SearchForm />
       <ResultsContainer url={elasticsearchUrl} indexName={INDEX_NAME} itemsPerPage={ITEMS_PER_PAGE} />
-    </div>
+    </>
   );
 };

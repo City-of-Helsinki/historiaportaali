@@ -71,7 +71,8 @@ class ListingImageUrl extends ProcessorPluginBase {
 
     if (isset($media)) {
       $fid = $media->getSource()->getSourceFieldValue($media);
-      $file = File::load($fid);
+      // Some media, such as charts, have no source field value.
+      $file = $fid ? File::load($fid) : NULL;
     }
 
     if (isset($file)) {

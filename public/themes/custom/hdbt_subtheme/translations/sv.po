@@ -138,6 +138,22 @@ msgid "Created"
 msgstr "Laddat"
 
 msgctxt "Search"
+msgid "Year, newest first"
+msgstr "År, nyaste först"
+
+msgctxt "Search"
+msgid "Year, oldest first"
+msgstr "År, äldsta först"
+
+msgctxt "Search"
+msgid "Recently added first"
+msgstr "Publicerat, nyaste först"
+
+msgctxt "Search"
+msgid "Oldest added first"
+msgstr "Publicerat, äldsta först"
+
+msgctxt "Search"
 msgid "Sort by"
 msgstr "Sortera"
 
@@ -353,6 +369,14 @@ msgstr "Från år"
 msgctxt "Kore search"
 msgid "Ending at"
 msgstr "Till år"
+
+msgctxt "Kore search"
+msgid "School name @AO"
+msgstr "Skolnamn @AO"
+
+msgctxt "Kore search"
+msgid "School name @OA"
+msgstr "Skolnamn @OA"
 
 msgctxt "Kore search"
 msgid "Clear beginning at"

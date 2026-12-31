@@ -133,6 +133,22 @@ msgid "Created"
 msgstr "Julkaisuajankohta"
 
 msgctxt "Search"
+msgid "Year, newest first"
+msgstr "Vuosi, uusimmat ensin"
+
+msgctxt "Search"
+msgid "Year, oldest first"
+msgstr "Vuosi, vanhimmat ensin"
+
+msgctxt "Search"
+msgid "Recently added first"
+msgstr "Julkaisuajankohta, uusimmat ensin"
+
+msgctxt "Search"
+msgid "Oldest added first"
+msgstr "Julkaisuajankohta, vanhimmat ensin"
+
+msgctxt "Search"
 msgid "Sort by"
 msgstr "Järjestä"
 
@@ -345,6 +361,14 @@ msgstr "Alkaen vuodesta"
 msgctxt "Kore search"
 msgid "Ending at"
 msgstr "Päättyen vuoteen"
+
+msgctxt "Kore search"
+msgid "School name @AO"
+msgstr "Koulun nimi @AO"
+
+msgctxt "Kore search"
+msgid "School name @OA"
+msgstr "Koulun nimi @OA"
 
 msgctxt "Kore search"
 msgid "Clear beginning at"

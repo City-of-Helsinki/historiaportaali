@@ -1,4 +1,4 @@
-import type React from 'react';
+import { type ForwardedRef, forwardRef } from 'react';
 
 interface ResultsEmptyProps {
   title?: string;
@@ -6,24 +6,27 @@ interface ResultsEmptyProps {
   wrapperClass?: string;
 }
 
-export const ResultsEmpty: React.FC<ResultsEmptyProps> = ({
-  title,
-  content,
-  wrapperClass = 'historia-search__results--empty',
-}) => {
-  return (
-    <div className={wrapperClass}>
-      <h3>{title || Drupal.t('No results', {}, { context: 'Search' })}</h3>
-      <p>
-        {content ||
-          Drupal.t(
-            'No results were found for the criteria you entered. Try changing your search criteria.',
-            {},
-            { context: 'Search' },
-          )}
-      </p>
-    </div>
-  );
-};
+export const ResultsEmpty = forwardRef(
+  (
+    { title, content, wrapperClass = 'historia-search__results--empty' }: ResultsEmptyProps,
+    ref: ForwardedRef<HTMLHeadingElement>,
+  ) => {
+    return (
+      <div className={wrapperClass}>
+        <h3 ref={ref}>{title || Drupal.t('No results', {}, { context: 'Search' })}</h3>
+        <p>
+          {content ||
+            Drupal.t(
+              'No results were found for the criteria you entered. Try changing your search criteria.',
+              {},
+              { context: 'Search' },
+            )}
+        </p>
+      </div>
+    );
+  },
+);
+
+ResultsEmpty.displayName = 'ResultsEmpty';
 
 export default ResultsEmpty;

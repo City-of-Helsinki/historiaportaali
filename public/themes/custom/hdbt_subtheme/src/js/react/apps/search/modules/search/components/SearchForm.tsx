@@ -273,10 +273,8 @@ export const SearchForm: React.FC = () => {
           })}
 
           <div className='form-actions'>
-            <Button type='submit' disabled={loading} theme={ButtonPresetTheme.Black}>
-              {loading
-                ? Drupal.t('Searching...', {}, { context: 'Search' })
-                : Drupal.t('Search', {}, { context: 'Search' })}
+            <Button className='hdbt-search--react__submit-button' type='submit'>
+              {Drupal.t('Search', {}, { context: 'Search' })}
             </Button>
             {hasActiveFilters && (
               <Button

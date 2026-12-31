@@ -1,13 +1,13 @@
 import { Notification } from 'hds-react';
-import type React from 'react';
+import { type ForwardedRef, forwardRef } from 'react';
 
 interface ResultsErrorProps {
   className?: string;
 }
 
-const ResultsError: React.FC<ResultsErrorProps> = ({ className }) => {
+const ResultsError = forwardRef(({ className }: ResultsErrorProps, ref: ForwardedRef<HTMLDivElement>) => {
   return (
-    <div className={className || 'search-error'}>
+    <div className={className || 'search-error'} ref={ref}>
       <Notification
         label={Drupal.t('An error occurred while loading the content', {}, { context: 'Search' })}
         type='error'
@@ -16,6 +16,8 @@ const ResultsError: React.FC<ResultsErrorProps> = ({ className }) => {
       </Notification>
     </div>
   );
-};
+});
+
+ResultsError.displayName = 'ResultsError';
 
 export default ResultsError;

@@ -123,7 +123,5 @@ export const resetFormAtom = atom(null, (_get, set) => {
   set(urlUpdateAtom, {});
 });
 
-export const initializedAtom = atom(false);
-
 export const facetsAtom = atom<Facet[]>([]);
 export const isLoadingFacetsAtom = atom(false);

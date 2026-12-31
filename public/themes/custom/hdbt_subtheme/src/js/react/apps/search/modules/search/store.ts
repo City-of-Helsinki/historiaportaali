@@ -190,9 +190,6 @@ export const resetFormAtom = atom(null, (_get, set) => {
   set(stagedFiltersAtom, {});
 });
 
-// Initialization tracking atom (for scroll behavior)
-export const initializedAtom = atom(false);
-
 // Facets atom (shared between ResultsContainer and SearchForm)
 export const facetsAtom = atom<Facet[]>([]);
 export const isLoadingFacetsAtom = atom(false);

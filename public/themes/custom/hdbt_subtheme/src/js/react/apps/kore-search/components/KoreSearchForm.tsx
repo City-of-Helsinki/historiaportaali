@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   endYearAtom,
   facetsAtom,
+  historySyncCountAtom,
   isLoadingFacetsAtom,
   keywordsAtom,
   languageFilterAtom,
@@ -56,6 +57,14 @@ export const KoreSearchForm: React.FC = () => {
   const [searchResetKey, setSearchResetKey] = useState(0);
   const keywordValue = Array.isArray(keywords) ? keywords.join(' ') : keywords;
   const hasKeywordInteractionRef = useRef(false);
+  // Browser back / forward restores the keyword from the URL: remount Search to drop
+  // its buffered value and ignore its initialization change again.
+  const historySyncCount = useAtomValue(historySyncCountAtom);
+  const lastHistorySyncRef = useRef(historySyncCount);
+  if (lastHistorySyncRef.current !== historySyncCount) {
+    lastHistorySyncRef.current = historySyncCount;
+    hasKeywordInteractionRef.current = false;
+  }
 
   const [filterAnnouncement, setFilterAnnouncement] = useState('');
   useEffect(() => {
@@ -170,7 +179,7 @@ export const KoreSearchForm: React.FC = () => {
       <form onSubmit={handleSubmit}>
         <div className='react-search-keyword'>
           <Search
-            key={searchResetKey}
+            key={`${searchResetKey}-${historySyncCount}`}
             {...searchProps}
             value={keywordValue}
             onChange={handleKeywordChange}
@@ -246,10 +255,8 @@ export const KoreSearchForm: React.FC = () => {
           </div>
 
           <div className='form-actions'>
-            <Button type='submit' disabled={loading} theme={ButtonPresetTheme.Black}>
-              {loading
-                ? Drupal.t('Searching...', {}, { context: 'Kore search' })
-                : Drupal.t('Search', {}, { context: 'Kore search' })}
+            <Button className='hdbt-search--react__submit-button' type='submit'>
+              {Drupal.t('Search', {}, { context: 'Kore search' })}
             </Button>
             {hasActiveFilters && (
               <Button

@@ -1,9 +1,15 @@
-import { Button, ButtonPresetTheme, ButtonSize, ButtonVariant, IconArrowDown, IconArrowUp, IconCheck } from 'hds-react';
+import { Select } from 'hds-react';
 import type { Atom, WritableAtom } from 'jotai';
 import { useAtomValue, useSetAtom } from 'jotai';
 import type React from 'react';
+import { defaultSelectTheme } from '@/react/common/constants/selectTheme';
+import { getCurrentLanguage } from '@/react/common/helpers/GetCurrentLanguage';
 
-export type SortOption = 'relevance' | 'title' | 'name' | 'year' | 'created';
+export type SortOption = {
+  label: string;
+  sort: 'relevance' | 'name' | 'year' | 'created';
+  order: 'ASC' | 'DESC';
+};
 
 type URLParams = Record<string, string | string[] | undefined> & {
   sort?: string;
@@ -13,110 +19,49 @@ type URLParams = Record<string, string | string[] | undefined> & {
 interface SortOptionsProps {
   urlAtom: Atom<URLParams>;
   urlUpdateAtom: WritableAtom<null, [URLParams], void>;
+  // The first option is the default sorting, used when the URL has no sort parameters.
   options: SortOption[];
-  context?: string;
 }
 
-export const SortOptions: React.FC<SortOptionsProps> = ({ urlAtom, urlUpdateAtom, options, context = 'Search' }) => {
+const getValue = ({ sort, order }: SortOption) => `${sort}-${order}`;
+
+export const SortOptions: React.FC<SortOptionsProps> = ({ urlAtom, urlUpdateAtom, options }) => {
   const urlParams = useAtomValue(urlAtom);
   const setUrlParams = useSetAtom(urlUpdateAtom);
-  const currentSort = urlParams.sort || 'relevance';
-  const currentSortOrder = urlParams.sort_order || 'DESC';
 
-  const handleSort = (sortType: SortOption) => {
-    if (sortType === 'relevance' && currentSort === 'relevance') return;
+  const [defaultOption] = options;
+  const currentOption =
+    options.find(({ sort, order }) => sort === urlParams.sort && order === urlParams.sort_order) ??
+    options.find(({ sort }) => sort === urlParams.sort) ??
+    defaultOption;
 
+  const handleChange = (value?: string) => {
+    const option = options.find((item) => getValue(item) === value);
+
+    if (!option || option === currentOption) return;
+
+    // Changing the sorting returns to the first page.
     const { page, sort, sort_order, ...params } = urlParams;
 
-    if (sortType === 'relevance') {
-      setUrlParams(params as URLParams);
-    } else {
-      const newOrder = currentSort === sortType && currentSortOrder === 'DESC' ? 'ASC' : 'DESC';
-      setUrlParams({
-        ...params,
-        sort: sortType,
-        sort_order: newOrder,
-      } as URLParams);
-    }
-  };
-
-  const getIcon = (sortType: SortOption) => {
-    if (currentSort !== sortType) return undefined;
-    if (sortType === 'relevance') return <IconCheck aria-hidden='true' />;
-    return currentSortOrder === 'ASC' ? <IconArrowUp aria-hidden='true' /> : <IconArrowDown aria-hidden='true' />;
-  };
-
-  const getActiveClass = (sortType: SortOption) => (currentSort === sortType ? 'active' : '');
-
-  const commonButtonProps = {
-    size: ButtonSize.Small,
-    variant: ButtonVariant.Supplementary,
-    theme: ButtonPresetTheme.Black,
-  };
-
-  const getLabelForSortType = (sortType: SortOption): string => {
-    const customLabel = drupalSettings?.koreSearch?.sortLabels?.[sortType];
-    if (customLabel) return customLabel;
-
-    const defaults: Record<SortOption, string> = {
-      year: 'Year',
-      title: 'Title',
-      name: 'Name',
-      created: 'Created',
-      relevance: 'Relevance',
-    };
-    return Drupal.t(defaults[sortType] ?? sortType, {}, { context });
-  };
-
-  const getAriaLabel = (sortType: SortOption) => {
-    const fieldName = getLabelForSortType(sortType);
-
-    if (currentSort !== sortType) {
-      return `${Drupal.t('Sort by', {}, { context })} ${fieldName}`;
-    }
-
-    const currentOrder =
-      currentSortOrder === 'ASC'
-        ? Drupal.t('oldest first', {}, { context })
-        : Drupal.t('newest first', {}, { context });
-    const nextOrder =
-      currentSortOrder === 'ASC'
-        ? Drupal.t('newest first', {}, { context })
-        : Drupal.t('oldest first', {}, { context });
-
-    return `${Drupal.t('Sorted by', {}, { context })} ${fieldName}, ${currentOrder}. ${Drupal.t('Click to show', {}, { context })} ${nextOrder}`;
-  };
-
-  const getLabel = (sortType: SortOption) => {
-    if (sortType === 'relevance') {
-      return Drupal.t('Relevance', {}, { context });
-    }
-    return getLabelForSortType(sortType);
+    setUrlParams(
+      (option === defaultOption ? params : { ...params, sort: option.sort, sort_order: option.order }) as URLParams,
+    );
   };
 
   return (
-    <>
-      <span className='historia-search__results-actions-label'>{Drupal.t('Sort search results', {}, { context })}</span>
-      {options.map((sortType) => (
-        <Button
-          key={sortType}
-          {...commonButtonProps}
-          onClick={() => handleSort(sortType)}
-          iconStart={sortType === 'relevance' ? getIcon(sortType) : undefined}
-          iconEnd={sortType !== 'relevance' ? getIcon(sortType) : undefined}
-          className={getActiveClass(sortType)}
-          aria-label={
-            sortType === 'relevance'
-              ? currentSort === 'relevance'
-                ? `${Drupal.t('Sorted by', {}, { context })} ${Drupal.t('relevance', {}, { context })}`
-                : `${Drupal.t('Sort by', {}, { context })} ${Drupal.t('relevance', {}, { context })}`
-              : getAriaLabel(sortType)
-          }
-        >
-          {getLabel(sortType)}
-        </Button>
-      ))}
-    </>
+    <Select
+      id='search-sort'
+      clearable={false}
+      onChange={(selectedOptions) => handleChange(selectedOptions[0]?.value)}
+      options={options.map((option) => ({ label: option.label, value: getValue(option) }))}
+      style={{ minWidth: '280px' }}
+      texts={{
+        label: Drupal.t('Sort search results', {}, { context: 'Search' }),
+        language: getCurrentLanguage(drupalSettings?.path?.currentLanguage),
+      }}
+      theme={defaultSelectTheme}
+      value={getValue(currentOption)}
+    />
   );
 };
 

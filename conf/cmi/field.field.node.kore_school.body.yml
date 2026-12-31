@@ -6,7 +6,7 @@ dependencies:
     - field.storage.node.body
     - node.type.kore_school
   module:
-    - text
+    - text_with_summary
 id: node.kore_school.body
 field_name: body
 entity_type: node

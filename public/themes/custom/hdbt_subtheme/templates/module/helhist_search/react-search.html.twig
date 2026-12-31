@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Theme override for the site main search React app.
+ *
+ * Overrides the helhist_search module template to wrap the app in a component.
+ */
+#}
+<div class="components components--computed">
+  {% embed "@hdbt/misc/component.twig" with
+    {
+      component_classes: [
+        'component--react-search',
+        'component--react-search--no-bg',
+        'component--full-width',
+        'component--historia-search',
+      ],
+    }
+  %}
+    {% block component_content %}
+      {# The React app will load into this div. #}
+      <div id="historia_search" data-elasticsearch-url="{{ ELASTIC_PROXY_URL }}"></div>
+    {% endblock component_content %}
+  {% endembed %}
+</div>

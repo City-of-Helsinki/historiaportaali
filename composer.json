@@ -4,14 +4,13 @@
     "type": "project",
     "license": "MIT",
     "homepage": "https://github.com/City-of-Helsinki/drupal-helfi-platform",
-    "minimum-stability": "dev",
+    "minimum-stability": "alpha",
     "prefer-stable": true,
     "require": {
         "composer/installers": "^2.0",
         "cweagans/composer-patches": "^1.6.7",
         "drupal/context": "^5.0@RC",
         "drupal/context_entity_field": "^2",
-        "drupal/core-composer-scaffold": "^10|^11",
         "drupal/dynamic_entity_reference": "^3.0",
         "drupal/geocoder": "^4.14",
         "drupal/geofield": "^1.57",
@@ -56,7 +55,7 @@
     "config": {
         "audit": {
             "abandoned": "report",
-            "ignore": ["CVE-2026-102601", "PKSA-8j6w-3kr7-s9xk", "PKSA-6j95-1jtb-x6wc", "PKSA-cbx2-m9db-bmzd", "GHSA-9rjx-3jch-6vjf", "GHSA-v383-3rw5-q8rf", "GHSA-m9xh-6747-9r6f", "GHSA-qhmf-972w-m957"]
+            "ignore": ["CVE-2026-102601", "PKSA-8j6w-3kr7-s9xk", "PKSA-6j95-1jtb-x6wc", "PKSA-cbx2-m9db-bmzd", "GHSA-9rjx-3jch-6vjf", "GHSA-v383-3rw5-q8rf", "GHSA-m9xh-6747-9r6f", "GHSA-qhmf-972w-m957", "GHSA-2v7c-jx29-jprp", "GHSA-cgcm-4g72-hfgw", "GHSA-hrwm-vcc9-hcm4", "GHSA-vjg7-f2wj-gqqh", "GHSA-3vh3-jf65-656w", "GHSA-q546-85r6-f39q"]
         },
         "optimize-autoloader": true,
         "sort-packages": true,

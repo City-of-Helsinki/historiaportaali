@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     splide.on('mounted move', (index) => {
       const thumbnail = thumbnails[index !== undefined ? index : splide.index];
       currentIndex = index === undefined ? 1 : index + 1;
-      slideCount.innerText = `${currentIndex}/${thumbnails.length}`;
+      slideCount.textContent = `${currentIndex}/${thumbnails.length}`;
 
       if (thumbnail && activeThumbnail !== thumbnail) {
         activeThumbnail?.classList.remove(activeClass);

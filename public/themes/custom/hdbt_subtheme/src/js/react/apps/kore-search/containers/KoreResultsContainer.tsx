@@ -1,11 +1,10 @@
 import type { estypes } from '@elastic/elasticsearch';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useAtomCallback } from 'jotai/utils';
 import { useCallback, useEffect, useMemo } from 'react';
 import useSWR from 'swr';
 import { ResultsWrapper } from '../../search/common/components/ResultsWrapper';
-import { SortOptions } from '../../search/common/components/SortOptions';
 import { KoreResultCard } from '../components/KoreResultCard';
+import { SortOptions } from '../components/SortOptions';
 import {
   FACET_AGG_SIZE,
   FACET_CONFIG,
@@ -15,16 +14,7 @@ import {
   SORT_FIELD_MAP,
   YEAR_RANGE_FIELDS,
 } from '../constants';
-import {
-  facetsAtom,
-  getPageAtom,
-  initializedAtom,
-  isLoadingFacetsAtom,
-  searchFiltersAtom,
-  setPageAtom,
-  urlAtom,
-  urlUpdateAtom,
-} from '../store';
+import { facetsAtom, getPageAtom, isLoadingFacetsAtom, searchFiltersAtom, setPageAtom, urlAtom } from '../store';
 import type { Facet, KoreItem, KoreNameEntry, SearchFilters } from '../types/Content';
 
 interface KoreResultsContainerProps {
@@ -233,10 +223,9 @@ export const KoreResultsContainer = ({
   indexName = INDEX_NAME,
 }: KoreResultsContainerProps) => {
   const filters = useAtomValue(searchFiltersAtom);
+  const urlParams = useAtomValue(urlAtom);
   const currentPageIndex = useAtomValue(getPageAtom);
   const setPageIndex = useSetAtom(setPageAtom);
-  const readInitialized = useAtomCallback(useCallback((get) => get(initializedAtom), []));
-  const setInitialized = useSetAtom(initializedAtom);
   const setFacets = useSetAtom(facetsAtom);
   const setIsLoadingFacets = useSetAtom(isLoadingFacetsAtom);
 
@@ -266,7 +255,10 @@ export const KoreResultsContainer = ({
     [indexName, url],
   );
 
-  const { data, error, isLoading, isValidating } = useSWR(queryString, fetcher, { revalidateOnFocus: false });
+  const { data, error, isLoading, isValidating } = useSWR(queryString, fetcher, {
+    keepPreviousData: true,
+    revalidateOnFocus: false,
+  });
 
   useEffect(() => {
     setIsLoadingFacets(isLoading);
@@ -275,12 +267,6 @@ export const KoreResultsContainer = ({
       setFacets(mappedFacets);
     }
   }, [data, isLoading, setFacets, setIsLoadingFacets]);
-
-  useEffect(() => {
-    if (!readInitialized() && !isLoading && !isValidating) {
-      setInitialized(true);
-    }
-  }, [isLoading, isValidating, readInitialized, setInitialized]);
 
   const resultItemCallBack = (item: estypes.SearchHit<unknown>) => {
     const koreItem = toKoreItem(item as estypes.SearchHit<SearchSource>);
@@ -292,14 +278,14 @@ export const KoreResultsContainer = ({
       currentPageIndex={currentPageIndex}
       data={data}
       error={error}
+      ghostListClass='card--ghost--no-image'
       resultItemCallBack={resultItemCallBack}
       setPageIndex={setPageIndex}
       itemsPerPage={itemsPerPage}
-      isLoading={isLoading}
-      shouldScroll={readInitialized()}
-      sortElement={
-        <SortOptions urlAtom={urlAtom} urlUpdateAtom={urlUpdateAtom} options={['name', 'year']} context='Search' />
-      }
+      isValidating={isValidating}
+      queryString={queryString}
+      trigger={urlParams}
+      sortElement={<SortOptions />}
     />
   );
 };
